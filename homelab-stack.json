@@ -1,20 +1,26 @@
 {
-  "version": 13,
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.0",
   "name": "navidrome",
   "nixpkgs": "nixos-unstable",
-  "icon": "navidrome",
-  "routes": [
-    { "host": "music", "port": 4533 },
-    { "host": "deemix", "port": 6595 }
+  "services": [
+    { "unit": "navidrome.service", "package": "config.services.navidrome.package" },
+    { "unit": "deemix.service" }
   ],
+  "grants": {
+    "routes": [
+      { "host": "music", "port": 4533 },
+      { "host": "deemix", "port": 6595 }
+    ]
+  },
   "variables": [
     {
       "name": "MUSIC_DIR",
       "kind": "path",
-      "description": "The music library: Navidrome plays it and deemix downloads into it. Its group becomes the stack's media group, which both use.",
       "required": true,
       "mount": "/pool/media/library/music",
-      "group": "media"
+      "group": "media",
+      "description": "The music library: Navidrome plays it and deemix downloads into it. Its group becomes the stack's media group, which both use."
     }
   ],
   "backup": {
@@ -37,12 +43,5 @@
       }
     ]
   },
-  "health": {
-    "units": ["navidrome.service", "deemix.service"],
-    "http": { "port": 4533, "path": "/ping" }
-  },
-  "services": [
-    { "unit": "navidrome.service", "icon": "navidrome", "package": "config.services.navidrome.package" },
-    { "unit": "deemix.service", "icon": "deemix" }
-  ]
+  "health": { "http": { "port": 4533, "path": "/ping" } }
 }
