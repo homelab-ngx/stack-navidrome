@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 13,
   "name": "navidrome",
   "nixpkgs": "nixos-unstable",
   "icon": "navidrome",
@@ -42,7 +42,7 @@
     "http": { "port": 4533, "path": "/ping" }
   },
   "services": [
-    { "unit": "navidrome.service", "icon": "navidrome" },
+    { "unit": "navidrome.service", "icon": "navidrome", "package": "config.services.navidrome.package" },
     { "unit": "deemix.service", "icon": "deemix" }
   ]
 }
