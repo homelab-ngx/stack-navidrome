@@ -1,11 +1,23 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "navidrome",
+  "description": "Navidrome music server and deemix downloader for a shared library.",
   "nixpkgs": "nixos-unstable",
   "services": [
-    { "unit": "navidrome.service", "package": "config.services.navidrome.package" },
-    { "unit": "deemix.service" }
+    {
+      "unit": "navidrome.service",
+      "label": "Navidrome",
+      "description": "Self-hosted music server and streamer with a web UI and Subsonic API.",
+      "upstream": "https://www.navidrome.org",
+      "package": "config.services.navidrome.package"
+    },
+    {
+      "unit": "deemix.service",
+      "label": "deemix",
+      "description": "Deezer music downloader with a web interface.",
+      "upstream": "https://github.com/bambanah/deemix"
+    }
   ],
   "grants": {
     "routes": [
