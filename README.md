@@ -29,6 +29,13 @@ playlists, and deemix's settings. The music is not among them: add
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Navidrome music server and deemix downloader for a shared library.
+
+## Services
+
+- [Navidrome](https://www.navidrome.org) (`navidrome.service`): Self-hosted music server and streamer with a web UI and Subsonic API.
+- [deemix](https://github.com/bambanah/deemix) (`deemix.service`): Deezer music downloader with a web interface.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -62,7 +69,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `deemix.service` is active.
 - Port 4533 answers at `/ping`.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
